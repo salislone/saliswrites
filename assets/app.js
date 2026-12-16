@@ -882,7 +882,6 @@ async function initAdmin() {
 
   window.google.accounts.id.initialize({
     client_id: config.googleClientId,
-    login_hint: config.adminEmail,
     callback: async response => {
       if (!response.credential) {
         setMessage(signInMessage, "Google did not provide an identity token.", true);

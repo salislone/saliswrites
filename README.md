@@ -13,7 +13,7 @@ You no longer need to create a Sheet or copy its ID. Do these one-time steps:
 5. Send that `/exec` URL to me and I can finish the site config, or paste it into `apiUrl` in [`assets/config.js`](./assets/config.js) yourself.
 6. When updating an existing site, replace the Apps Script project with [`apps-script/Code.gs`](./apps-script/Code.gs), then open **Deploy → Manage deployments**, edit the web app deployment, select **New version**, and deploy. Keep the existing web app access settings.
 
-The sheet contains all public writings; saving in the admin panel publishes immediately. Never store drafts or private material in this sheet. Admin access is restricted to `lonesalis4@gmail.com` in `apps-script/Code.gs`. The admin URL is intentionally omitted from the public menu, but server-side account verification is the security boundary.
+The sheet contains all public writings; saving in the admin panel publishes immediately. Never store drafts or private material in this sheet. The admin sign-in lets you choose a Google account without pre-filling an email; server-side verification in `apps-script/Code.gs` still restricts access to `lonesalis4@gmail.com`. The admin URL is intentionally omitted from the public menu, but server-side account verification is the security boundary.
 
 GitHub Pages publishes website updates automatically. Changes to `apps-script/Code.gs`, including engagement rate limits, do not deploy with Pages; replace the Apps Script project code and deploy a **New version** for them to take effect.
 

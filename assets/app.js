@@ -4,7 +4,6 @@ function qs(selector, context = document) {
 
 const config = window.SAWRITES_CONFIG || {};
 const BRAND = "Salis Writes";
-const SITE_VERSION = "20261211b";
 const WRITINGS_CACHE_KEY = "salisWrites.publicWritings.v2";
 const WRITINGS_CACHE_TTL = 300000;
 const VISITOR_ID_KEY = "salisWrites.visitorId";
@@ -22,9 +21,14 @@ const Icons = {
 };
 
 function siteUrl(path) {
-  const root = document.body && document.body.dataset.page === "admin" ? "../" : "./";
-  const url = new URL(path, new URL(root, location.href));
-  url.searchParams.set("v", SITE_VERSION);
+  const page = document.body && document.body.dataset.page;
+  const root = ["about", "contact", "content", "admin"].includes(page) ? "../" : "./";
+  return new URL(path, new URL(root, location.href)).href;
+}
+
+function writingUrl(id) {
+  const url = new URL(siteUrl("writing/"));
+  url.searchParams.set("id", id);
   return url.href;
 }
 
@@ -277,8 +281,8 @@ async function injectChrome() {
         <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
         <nav id="menu" class="menu-panel" aria-label="Main navigation">
           <a href="${siteUrl("")}">Home</a>
-          <a href="${siteUrl("about.html")}">About</a>
-          <a href="${siteUrl("contact.html")}">Contact</a>
+          <a href="${siteUrl("about/")}">About</a>
+          <a href="${siteUrl("contact/")}">Contact</a>
         </nav>
         <div class="filters">
           <select id="filter-type" class="select" aria-label="Filter by type">
@@ -373,7 +377,7 @@ async function initIndex() {
       card.dir = item.language === "urdu" ? "rtl" : "ltr";
       const title = document.createElement("h3");
       const link = document.createElement("a");
-      link.href = `${siteUrl("content.html")}&id=${encodeURIComponent(item.id)}`;
+      link.href = writingUrl(item.id);
       link.textContent = displayTitle(item);
       title.appendChild(link);
       const excerpt = document.createElement("p");
@@ -618,7 +622,7 @@ function downloadShareImage(image) {
 }
 
 function addShareButtons(item, shareRow) {
-  const url = `${siteUrl("content.html")}&id=${encodeURIComponent(item.id)}`;
+  const url = writingUrl(item.id);
   const shareText = `${displayTitle(item)} — ${BRAND}`;
   const shareImage = document.createElement("button");
   shareImage.className = "icon-btn share-primary";

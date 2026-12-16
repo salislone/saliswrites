@@ -23,6 +23,8 @@ GitHub Pages publishes website updates automatically. This update also changes A
 2. Push to the `main` branch. [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the site. The public home page and `private/` admin page are hosted by GitHub Pages; `private/` is not a security boundary—the server-side Google account check is.
 3. Visit the Pages URL and test the public list and `/private/` admin page.
 
+Public pages use extensionless routes: `/about/`, `/contact/`, and `/writing/?id=<writing-id>`. GitHub Pages serves these from each route's `index.html`; links to the old `.html` pages redirect to their clean equivalents.
+
 ## Admin and sharing
 
 The admin form accepts Urdu or English writing, including poems, ghazals, couplets, nazms, books, quotes, and articles. It generates an ID, date, and an excerpt when one is not supplied. Ghazals may be published without a title; other forms require one. It supports editing and deleting published entries. Urdu text is displayed right-to-left. Share buttons create a branded PNG with a subtle, repeated watermark; the font automatically shrinks to fit longer works. Extremely long writing that still exceeds the image limit must be shortened before sharing. Public writings are cached in the browser for five minutes and refreshed in the background, while the Apps Script also caches sheet reads briefly to speed up repeat page loads.

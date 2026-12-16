@@ -6,7 +6,7 @@ Salis Writes is a static website published with GitHub Pages. Public writings ar
 
 You no longer need to create a Sheet or copy its ID. Do these one-time steps:
 
-1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), configure the OAuth consent screen and create an OAuth **Web application** client. Add `https://salone1.github.io` to **Authorized JavaScript origins** and add `lonesalis4@gmail.com` as a test user if the consent screen is in testing mode. The client ID you supplied is already configured in the site and Apps Script; no client secret is needed.
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), configure the OAuth consent screen and create an OAuth **Web application** client. Add `https://salislone.github.io` to **Authorized JavaScript origins** and add `lonesalis4@gmail.com` as a test user if the consent screen is in testing mode. The client ID you supplied is already configured in the site and Apps Script; no client secret is needed.
 2. At [script.google.com](https://script.google.com/), create a project, replace its `Code.gs` with [`apps-script/Code.gs`](./apps-script/Code.gs), and save it. If you already saved an earlier copy, replace it with this updated version.
 3. Run `setupSheet()` and approve access. It creates the Sheet and imports the current writings; find the Sheet URL in the execution log. Admin access is restricted to `lonesalis4@gmail.com`.
 4. Deploy → **New deployment** → **Web app**. Choose **Execute as: Me** and **Who has access: Anyone**. Deploy, approve access, and copy the URL ending in `/exec`.
@@ -21,9 +21,9 @@ GitHub Pages publishes website updates automatically. This update also changes A
 
 1. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
 2. Push to the `main` branch. [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the site. The public home page and `private/` admin page are hosted by GitHub Pages; `private/` is not a security boundary—the server-side Google account check is.
-3. Visit the Pages URL and test the public list and `/private/` admin page.
+3. Visit [https://salislone.github.io/saliswrites/](https://salislone.github.io/saliswrites/) and test the public list and `/saliswrites/private/` admin page.
 
-Public pages use extensionless routes: `/about/`, `/contact/`, and `/writing/?id=<writing-id>`. GitHub Pages serves these from each route's `index.html`; links to the old `.html` pages redirect to their clean equivalents.
+Public pages use extensionless routes: `/saliswrites/about/`, `/saliswrites/contact/`, and `/saliswrites/writing/?id=<writing-id>`. GitHub Pages serves these from each route's `index.html`; links to the old `.html` pages redirect to their clean equivalents.
 
 ## Admin and sharing
 

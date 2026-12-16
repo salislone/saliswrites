@@ -1,6 +1,7 @@
 const HEADERS = ["id", "title", "type", "language", "excerpt", "content", "author", "tags", "createdAt", "updatedAt"];
 const ENGAGEMENT_HEADERS = ["type", "writingId", "visitorId", "createdAt"];
 const VALID_TYPES = ["poem", "ghazal", "couplet", "nazm", "book", "quote", "article", "other"];
+const ENGAGEMENT_WRITES_PER_MINUTE = 120;
 const GOOGLE_CLIENT_ID = "197376584372-runagrt658uor1pbcku853n7a7lpt8p1.apps.googleusercontent.com";
 const ADMIN_EMAIL = "lonesalis4@gmail.com";
 
@@ -168,6 +169,7 @@ function deleteWriting_(id) {
 
 function recordVisit_(visitorId) {
   const id = validateVisitorId_(visitorId);
+  limitEngagementWrite_("visit", id);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -185,6 +187,7 @@ function toggleLike_(writingId, visitorId) {
   const id = cleanText_(writingId, 100);
   const visitor = validateVisitorId_(visitorId);
   if (!id) throw new Error("Writing ID is missing.");
+  limitEngagementWrite_("like", id + "_" + visitor);
 
   const writings = getSheet_();
   const writingIds = writings.getLastRow() > 1
@@ -201,6 +204,34 @@ function toggleLike_(writingId, visitorId) {
     if (index >= 0) sheet.deleteRow(index + 2);
     else sheet.appendRow(["like", id, visitor, new Date().toISOString()]);
     return readEngagementStats_(id, visitor);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function limitEngagementWrite_(action, identity) {
+  const cache = CacheService.getScriptCache();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const identityHash = Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256,
+      identity,
+      Utilities.Charset.UTF_8
+    ).map(byte => ("0" + (byte & 0xff).toString(16)).slice(-2)).join("");
+    const identityKey = "engagement_" + action + "_" + identityHash;
+    if (cache.get(identityKey)) {
+      throw new Error("Please wait before updating engagement again.");
+    }
+
+    const windowKey = "engagement_writes_" + Math.floor(Date.now() / 60000);
+    const count = Number(cache.get(windowKey) || 0);
+    if (!Number.isFinite(count) || count >= ENGAGEMENT_WRITES_PER_MINUTE) {
+      throw new Error("Engagement updates are temporarily rate-limited. Please try again shortly.");
+    }
+
+    cache.put(windowKey, String(count + 1), 120);
+    cache.put(identityKey, "1", 2);
   } finally {
     lock.releaseLock();
   }

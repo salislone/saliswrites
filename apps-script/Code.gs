@@ -283,7 +283,12 @@ function verifyAdmin_(token) {
   });
   if (response.getResponseCode() !== 200) throw new Error("Unauthorized");
   const claims = JSON.parse(response.getContentText());
+  const expiresAt = Number(claims.exp);
+  const issuer = String(claims.iss || "");
   if (claims.aud !== GOOGLE_CLIENT_ID
+      || (issuer !== "accounts.google.com" && issuer !== "https://accounts.google.com")
+      || !Number.isFinite(expiresAt)
+      || expiresAt * 1000 <= Date.now()
       || (claims.email_verified !== true && claims.email_verified !== "true")
       || String(claims.email || "").toLowerCase() !== ADMIN_EMAIL) {
     throw new Error("Unauthorized");

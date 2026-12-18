@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://saliswrites.netlify.app/</loc>
+    <loc>https://salislone.github.io/saliswrites/</loc>
   </url>
   <url>
-    <loc>https://saliswrites.netlify.app/about/</loc>
+    <loc>https://salislone.github.io/saliswrites/about/</loc>
   </url>
   <url>
-    <loc>https://saliswrites.netlify.app/contact/</loc>
+    <loc>https://salislone.github.io/saliswrites/contact/</loc>
   </url>
   <url>
-    <loc>https://saliswrites.netlify.app/writing/</loc>
+    <loc>https://salislone.github.io/saliswrites/writing/</loc>
   </url>
 </urlset>
